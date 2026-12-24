@@ -7,6 +7,15 @@ const ensRegistryOverrides = {
   43111: '0x099Fee7f2EF53eB7CCC0e465a32f3aEfa8D703C5' // getheminames.me
 }
 
+// Coinbase Wallet (walletlink) nests node errors in "data.originalError". Unwrap
+// them so viem can read the revert data it needs for CCIP-Read.
+const unwrapErrors = provider => ({
+  request: args =>
+    provider.request(args).catch(function (err) {
+      throw err.data?.originalError || err
+    })
+})
+
 /**
  * Try resolving a string to an address.
  *
@@ -35,7 +44,7 @@ export async function resolveAddress(web3, string) {
     if (chainId === mainnet.id) {
       const client = createPublicClient({
         chain: mainnet,
-        transport: custom(web3.currentProvider)
+        transport: custom(unwrapErrors(web3.currentProvider))
       })
       return await client.getEnsAddress({ name: normalize(string) })
     }
