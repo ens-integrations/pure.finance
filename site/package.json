@@ -37,6 +37,7 @@
     "tiny-fetch-json": "2.0.1",
     "token-list": "1.0.0",
     "victory": "36.9.2",
+    "viem": "2.55.19",
     "wallet-watch-asset": "github:hemilabs/wallet-watch-asset#v1.0.0",
     "web3": "1.10.4",
     "web3-utils": "1.10.4"
